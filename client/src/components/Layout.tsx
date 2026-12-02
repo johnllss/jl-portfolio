@@ -1,10 +1,37 @@
 import { useEffect, useState } from "react";
 import { NavLink, Outlet, ScrollRestoration, useNavigate } from "react-router-dom";
+import type { NavigateFunction } from "react-router-dom";
 import { Icon } from "./icons";
+import { useApi } from "../hooks/useApi";
+import type { Profile } from "../types";
 import { MorphMenu } from "./MorphMenu";
 import type { MorphMenuItem } from "./MorphMenu";
 
 type Theme = "dark" | "light";
+
+// Recruiter-first order: get the resume, reach me, copy my email.
+function quickActions(p: Profile, navigate: NavigateFunction): MorphMenuItem[] {
+  return [
+    { id: "resume", label: "Download resume", icon: "download", shortcut: "d", href: p.resumeUrl, download: true },
+    { id: "message", label: "Send a message", icon: "send", shortcut: "m", onSelect: () => navigate("/contact") },
+    {
+      id: "copy-email",
+      label: "Copy email",
+      icon: "copy",
+      shortcut: "e",
+      onSelect: async () => {
+        try {
+          await navigator.clipboard.writeText(p.email);
+          return "Email copied";
+        } catch {
+          return "Copy failed";
+        }
+      },
+    },
+    { id: "github", label: "GitHub", icon: "git-branch", shortcut: "g", href: p.github, external: true, separatorBefore: true },
+    { id: "linkedin", label: "LinkedIn", icon: "user", shortcut: "l", href: p.linkedin, external: true },
+  ];
+}
 
 const GITHUB = "https://github.com/johnllss";
 const LINKEDIN = "https://www.linkedin.com/in/john-lloyd-suñga";
@@ -23,34 +50,13 @@ const links = [
   { to: "/projects", label: "Projects" },
   { to: "/experience", label: "Experience" },
   { to: "/resume", label: "Resume" },
-  { to: "/references", label: "References" },
   { to: "/contact", label: "Contact" },
 ];
 
 export function Layout() {
   const [theme, setTheme] = useState<Theme>(readTheme);
   const navigate = useNavigate();
-
-  const quickActions: MorphMenuItem[] = [
-    {
-      id: "copy-link",
-      label: "Copy page link",
-      icon: "copy",
-      shortcut: "c",
-      onSelect: async () => {
-        try {
-          await navigator.clipboard.writeText(window.location.href);
-          return "Link copied";
-        } catch {
-          return "Copy failed";
-        }
-      },
-    },
-    { id: "message", label: "Send a message", icon: "send", shortcut: "m", onSelect: () => navigate("/contact") },
-    { id: "resume", label: "Download resume", icon: "download", shortcut: "d", href: "/resume.pdf", download: true },
-    { id: "github", label: "GitHub", icon: "git-branch", shortcut: "g", href: GITHUB, external: true, separatorBefore: true },
-    { id: "linkedin", label: "LinkedIn", icon: "user", shortcut: "l", href: LINKEDIN, external: true },
-  ];
+  const profile = useApi<Profile>("/api/profile");
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -65,8 +71,9 @@ export function Layout() {
     <>
       <nav className="nav" aria-label="Main">
         <div className="container nav-inner">
-          <NavLink to="/" className="brand">
-            <span className="brand-mark">JL</span> John Lloyd Suñga
+          <NavLink to="/" className="brand" aria-label="John Lloyd Suñga, home">
+            <span className="brand-mark">JL</span>
+            <span className="brand-name">John Lloyd Suñga</span>
           </NavLink>
           <div className="nav-links">
             {links.map((l) => (
@@ -76,7 +83,7 @@ export function Layout() {
             ))}
           </div>
           <div className="nav-tools">
-            <MorphMenu label="Actions" icon="bolt" items={quickActions} />
+            {profile.status === "ready" && <MorphMenu label="Actions" icon="bolt" items={quickActions(profile.data, navigate)} />}
             <button
               className="icon-btn"
               onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
