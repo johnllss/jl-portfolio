@@ -2,7 +2,7 @@ import type { Profile, Project, Reference, Testimonial, WorkSample } from "./typ
 
 export const profile: Profile = {
   name: "John Lloyd Suñga",
-  role: "Full-Stack Developer (MERN) · Software Engineer",
+  role: "Full-Stack Developer (MERN) · Aspiring Software Engineer",
   tagline: "I build full-stack web apps and I'm exploring where automation and AI fit in.",
   location: "San Fernando, Pampanga, Philippines",
   email: "john.lloyd.sunga1@gmail.com",

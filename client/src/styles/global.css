@@ -80,12 +80,19 @@ img { max-width: 100%; display: block; }
 .ph-box { display: grid; place-items: center; text-align: center; padding: var(--space-5); background: var(--surface-200); border: 1px dashed var(--accent-2); border-radius: var(--radius-lg); color: var(--accent-2); font-size: 13px; font-weight: 500; }
 
 /* Hero */
-.hero { position: relative; overflow: hidden; padding: 120px 0 var(--space-8); }
+.hero { position: relative; overflow: hidden; padding: var(--space-7) 0 var(--space-6); }
 .hero-copy { position: relative; z-index: 1; max-width: 640px; }
 .hero .eyebrow { color: var(--accent-2); margin-bottom: var(--space-4); display: block; }
 .hero h1 { margin-bottom: var(--space-5); }
 .hero p.lede { font-size: 18px; line-height: 28px; color: var(--ink-muted); margin-bottom: var(--space-6); max-width: 520px; }
 .facts { display: flex; gap: var(--space-3); flex-wrap: wrap; margin-top: var(--space-7); position: relative; z-index: 1; }
+
+/* Phones: all six nav links visible, secondary hero buttons share a row. */
+@media (max-width: 520px) {
+  .nav-links { display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; }
+  .hero .btn-row .btn { flex: 1 1 auto; justify-content: center; padding-inline: var(--space-3); }
+  .hero .btn-row .btn-primary { flex-basis: 100%; }
+}
 
 /* Timeline */
 .timeline { border-left: 2px solid var(--border); padding-left: var(--space-5); display: grid; gap: var(--space-6); margin-left: var(--space-2); }
