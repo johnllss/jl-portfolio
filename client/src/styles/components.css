@@ -93,3 +93,17 @@
 
 /* Narrow phones: the JL mark carries the brand; the name is the first thing in the hero. */
 @media (max-width: 480px) { .brand-name { display: none; } .nav-inner { justify-content: space-between; } }
+
+/* Feedback motion: only for people who haven't asked for reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .btn, .icon-btn { transition: transform 0.1s ease; }
+  .btn:not(:disabled):active, .icon-btn:active { transform: scale(0.97); }
+  .lightbox[open] .lightbox-frame { animation: pop-in 0.18s ease-out; }
+  .slide-next { animation: slide-next 0.2s ease-out; }
+  .slide-prev { animation: slide-prev 0.2s ease-out; }
+  .shake { animation: shake 0.3s ease-in-out; }
+}
+@keyframes pop-in { from { opacity: 0; transform: scale(0.97); } }
+@keyframes slide-next { from { opacity: 0; transform: translateX(24px); } }
+@keyframes slide-prev { from { opacity: 0; transform: translateX(-24px); } }
+@keyframes shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }

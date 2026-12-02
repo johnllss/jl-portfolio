@@ -81,7 +81,7 @@ export function Contact() {
               {status.kind === "sending" ? "Sending…" : "Send message"}
             </button>
             {status.kind === "ok" && <p className="notice notice-ok" role="status">Thanks! Your message was sent.</p>}
-            {status.kind === "error" && <p className="notice notice-err" role="alert">{status.message}</p>}
+            {status.kind === "error" && <p className="notice notice-err shake" role="alert">{status.message}</p>}
           </form>
 
           <Async<Profile> path="/api/profile">
