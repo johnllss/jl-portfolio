@@ -1,7 +1,8 @@
 import { Link, useParams } from "react-router-dom";
 import { Async } from "../components/Async";
 import { Icon } from "../components/icons";
-import { isPlaceholder, PhBox, SectionHead, Tags, Txt } from "../components/ui";
+import { ScreenshotGallery } from "../components/ScreenshotGallery";
+import { isPlaceholder, SectionHead, Tags, Txt } from "../components/ui";
 import type { Project } from "../types";
 
 export function ProjectDetail() {
@@ -13,9 +14,12 @@ export function ProjectDetail() {
       {(p) => (
         <article className="container section" style={{ paddingTop: "var(--space-8)" }}>
           <Link to="/projects" className="back">← All projects</Link>
-          <span className="caption" style={{ color: "var(--accent-2)" }}>{p.period}</span>
-          <h1 className="display-md" style={{ margin: "var(--space-2) 0 var(--space-3)" }}>{p.title}</h1>
-          <p className="muted">{p.role} · {p.team}</p>
+          <h1 className="display-md">{p.title}</h1>
+          <dl className="glance">
+            <div><dt className="label">Role</dt><dd>{p.role}</dd></div>
+            <div><dt className="label">Team</dt><dd>{p.team}</dd></div>
+            <div><dt className="label">Period</dt><dd>{p.period}</dd></div>
+          </dl>
 
           <div className="btn-row" style={{ margin: "var(--space-5) 0 var(--space-6)" }}>
             <a className="btn btn-primary" href={p.repoUrl} target="_blank" rel="noreferrer"><Icon name="code" size={18} />Source code</a>
@@ -26,15 +30,7 @@ export function ProjectDetail() {
             )}
           </div>
 
-          <div className="shot-row">
-            {p.images.map((img) =>
-              isPlaceholder(img) ? (
-                <PhBox key={img} label={img} className="shot" />
-              ) : (
-                <img key={img} src={img} alt={`${p.title} screenshot`} className="shot" style={{ borderRadius: "var(--radius-lg)", objectFit: "cover" }} />
-              ),
-            )}
-          </div>
+          <ScreenshotGallery images={p.images} title={p.title} />
 
           <section className="section" style={{ paddingBottom: 0 }}>
             <SectionHead title="Overview" />
