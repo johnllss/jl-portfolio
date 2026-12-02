@@ -1,5 +1,6 @@
 import { Link, useParams } from "react-router-dom";
 import { Async } from "../components/Async";
+import { Icon } from "../components/icons";
 import { isPlaceholder, PhBox, SectionHead, Tags, Txt } from "../components/ui";
 import type { Project } from "../types";
 
@@ -17,11 +18,11 @@ export function ProjectDetail() {
           <p className="muted">{p.role} · {p.team}</p>
 
           <div className="btn-row" style={{ margin: "var(--space-5) 0 var(--space-6)" }}>
-            <a className="btn btn-primary" href={p.repoUrl} target="_blank" rel="noreferrer">Source code</a>
+            <a className="btn btn-primary" href={p.repoUrl} target="_blank" rel="noreferrer"><Icon name="code" size={18} />Source code</a>
             {isPlaceholder(p.liveUrl) ? (
               <span className="btn btn-ghost ph"><Txt>{p.liveUrl}</Txt></span>
             ) : (
-              <a className="btn btn-ghost" href={p.liveUrl} target="_blank" rel="noreferrer">Live demo</a>
+              <a className="btn btn-ghost" href={p.liveUrl} target="_blank" rel="noreferrer"><Icon name="play" size={18} />Live demo</a>
             )}
           </div>
 

@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { Async } from "../components/Async";
 import { ProjectCard } from "../components/ProjectCard";
+import { Icon } from "../components/icons";
 import { SectionHead } from "../components/ui";
 import type { Profile, Project } from "../types";
 
@@ -23,8 +24,8 @@ export function Home() {
                 <p className="lede">{p.tagline}</p>
                 <div className="btn-row">
                   <Link to="/projects" className="btn btn-primary">View projects</Link>
-                  <a href={p.resumeUrl} className="btn btn-ghost" download>Download resume</a>
-                  <Link to="/contact" className="btn btn-ghost">Get in touch</Link>
+                  <a href={p.resumeUrl} className="btn btn-ghost" download><Icon name="download" size={18} />Download resume</a>
+                  <Link to="/contact" className="btn btn-ghost"><Icon name="mail" size={18} />Get in touch</Link>
                 </div>
               </div>
               <div className="facts">

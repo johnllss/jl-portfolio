@@ -1,8 +1,13 @@
 import { useEffect, useState } from "react";
-import { NavLink, Outlet, ScrollRestoration } from "react-router-dom";
-import { FiGithub, FiLinkedin, FiMoon, FiSun } from "react-icons/fi";
+import { NavLink, Outlet, ScrollRestoration, useNavigate } from "react-router-dom";
+import { Icon } from "./icons";
+import { MorphMenu } from "./MorphMenu";
+import type { MorphMenuItem } from "./MorphMenu";
 
 type Theme = "dark" | "light";
+
+const GITHUB = "https://github.com/johnllss";
+const LINKEDIN = "https://www.linkedin.com/in/john-lloyd-suñga";
 
 function readTheme(): Theme {
   try {
@@ -24,6 +29,28 @@ const links = [
 
 export function Layout() {
   const [theme, setTheme] = useState<Theme>(readTheme);
+  const navigate = useNavigate();
+
+  const quickActions: MorphMenuItem[] = [
+    {
+      id: "copy-link",
+      label: "Copy page link",
+      icon: "copy",
+      shortcut: "c",
+      onSelect: async () => {
+        try {
+          await navigator.clipboard.writeText(window.location.href);
+          return "Link copied";
+        } catch {
+          return "Copy failed";
+        }
+      },
+    },
+    { id: "message", label: "Send a message", icon: "send", shortcut: "m", onSelect: () => navigate("/contact") },
+    { id: "resume", label: "Download resume", icon: "download", shortcut: "d", href: "/resume.pdf", download: true },
+    { id: "github", label: "GitHub", icon: "git-branch", shortcut: "g", href: GITHUB, external: true, separatorBefore: true },
+    { id: "linkedin", label: "LinkedIn", icon: "user", shortcut: "l", href: LINKEDIN, external: true },
+  ];
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -48,13 +75,16 @@ export function Layout() {
               </NavLink>
             ))}
           </div>
-          <button
-            className="icon-btn"
-            onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-            aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
-          >
-            {theme === "dark" ? <FiSun /> : <FiMoon />}
-          </button>
+          <div className="nav-tools">
+            <MorphMenu label="Actions" icon="bolt" items={quickActions} />
+            <button
+              className="icon-btn"
+              onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+              aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
+            >
+              <Icon name={theme === "dark" ? "sun" : "moon"} />
+            </button>
+          </div>
         </div>
       </nav>
 
@@ -66,11 +96,11 @@ export function Layout() {
         <div className="container footer-inner">
           <span>© {new Date().getFullYear()} John Lloyd Suñga. Career e-Portfolio.</span>
           <div className="footer-links">
-            <a href="https://github.com/johnllss" target="_blank" rel="noreferrer">
-              <FiGithub aria-hidden /> GitHub
+            <a href={GITHUB} target="_blank" rel="noreferrer">
+              <Icon name="git-branch" size={18} /> GitHub
             </a>
-            <a href="https://www.linkedin.com/in/john-lloyd-suñga" target="_blank" rel="noreferrer">
-              <FiLinkedin aria-hidden /> LinkedIn
+            <a href={LINKEDIN} target="_blank" rel="noreferrer">
+              <Icon name="user" size={18} /> LinkedIn
             </a>
           </div>
         </div>

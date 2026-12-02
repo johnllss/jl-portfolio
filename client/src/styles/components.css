@@ -1,0 +1,63 @@
+/* JL Folio icons ---------------------------------------------------------- */
+.jl-icon { flex: none; overflow: visible; }
+.jl-fill { fill: currentColor; opacity: 0.2; stroke: none; }
+.jl-line { fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.jl-m { transform-box: fill-box; transform-origin: center; transition: transform 0.28s cubic-bezier(0.3, 1.5, 0.5, 1); }
+
+:is(a, button, [role="menuitem"]):is(:hover, :focus-visible) .jl-m-down { transform: translateY(2px); }
+:is(a, button, [role="menuitem"]):is(:hover, :focus-visible) .jl-m-up { transform: translateY(-1.5px); }
+:is(a, button, [role="menuitem"]):is(:hover, :focus-visible) .jl-m-nudge { transform: translate(1.5px, -1.5px); }
+:is(a, button, [role="menuitem"]):is(:hover, :focus-visible) .jl-m-right { transform: translateX(1.5px); }
+:is(a, button, [role="menuitem"]):is(:hover, :focus-visible) .jl-m-left { transform: translateX(-1.5px); }
+:is(a, button, [role="menuitem"]):is(:hover, :focus-visible) .jl-m-spin { transform: rotate(45deg); }
+:is(a, button, [role="menuitem"]):is(:hover, :focus-visible) .jl-m-tilt { transform: rotate(-14deg); }
+:is(a, button, [role="menuitem"]):is(:hover, :focus-visible) .jl-m-pop { transform: scale(1.12); }
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Morph menu -------------------------------------------------------------- */
+.morph { position: relative; height: 36px; width: var(--w-closed, 150px); transition: width 0.3s ease; flex: none; }
+.morph-panel {
+  position: absolute; top: 0; right: 0; z-index: 20;
+  width: var(--w-closed, 150px);
+  background: var(--surface-100);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  overflow: hidden;
+  transition: width 0.3s cubic-bezier(0.3, 1.1, 0.5, 1), box-shadow 0.3s ease, border-color 0.2s ease;
+}
+.morph[data-open="true"] .morph-panel { width: var(--w-open); box-shadow: 0 14px 36px rgb(0 0 0 / 0.28); border-color: var(--accent); }
+
+.morph-head { display: block; width: 100%; height: 34px; padding: 0 14px; background: transparent; color: var(--ink); border: 0; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; }
+.morph-head:hover { background: var(--surface-200); }
+.morph-head-inner { display: flex; align-items: center; justify-content: space-between; gap: 10px; height: 100%; white-space: nowrap; }
+.morph-lead { display: inline-flex; align-items: center; gap: 8px; }
+.morph-chev { transition: transform 0.3s ease; color: var(--ink-muted); }
+.morph[data-open="true"] .morph-chev { transform: rotate(180deg); }
+.morph-ghost { position: absolute; visibility: hidden; pointer-events: none; width: max-content; height: auto; font-size: 14px; font-weight: 500; }
+
+.morph-list-wrap { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows 0.3s ease, visibility 0s 0.3s; }
+.morph[data-open="true"] .morph-list-wrap { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows 0.3s ease, visibility 0s; }
+.morph-list { min-height: 0; overflow: hidden; margin: 0; padding: 0 6px; list-style: none; }
+.morph[data-open="true"] .morph-list { padding: 6px; border-top: 1px solid var(--border); }
+.morph-sep { margin-top: 4px; padding-top: 4px; border-top: 1px solid var(--border); }
+
+.morph-item { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 10px; border: 0; border-radius: var(--radius-md); background: transparent; color: var(--ink); font: inherit; font-size: 14px; line-height: 20px; text-align: left; text-decoration: none; cursor: pointer; }
+.morph-item:hover, .morph-item:focus-visible { background: var(--surface-200); color: var(--ink); outline: none; }
+.morph-item:focus-visible { box-shadow: inset 0 0 0 2px var(--accent); }
+.morph-item .jl-icon { color: var(--accent-strong); }
+.morph-item-label { flex: 1; }
+.morph-item kbd { font: inherit; font-size: 11px; line-height: 16px; font-weight: 600; min-width: 22px; text-align: center; padding: 1px 5px; border: 1px solid var(--border); border-radius: var(--radius-sm); color: var(--ink-muted); }
+
+.nav-tools { display: flex; align-items: center; gap: var(--space-2); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .card-link { transition: none; }
+  .card-link:hover { transform: none; }
+  .jl-m, .morph, .morph-panel, .morph-chev, .morph-list-wrap { transition: none; }
+  :is(a, button, [role="menuitem"]) .jl-m { transform: none !important; }
+}
+
+.footer-links a { display: inline-flex; align-items: center; gap: var(--space-2); }
+.footer-links a:hover .jl-icon { color: var(--accent-strong); }

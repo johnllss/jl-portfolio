@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { FormEvent } from "react";
 import { Async } from "../components/Async";
+import { Icon } from "../components/icons";
 import { PageHead } from "../components/ui";
 import type { Profile } from "../types";
 
@@ -54,6 +55,7 @@ export function Contact() {
               <input id="website" name="website" tabIndex={-1} autoComplete="off" />
             </div>
             <button className="btn btn-primary" type="submit" disabled={status.kind === "sending"}>
+              <Icon name="send" size={18} />
               {status.kind === "sending" ? "Sending…" : "Send message"}
             </button>
             {status.kind === "ok" && <p className="notice notice-ok" role="status">Thanks! Your message was sent.</p>}

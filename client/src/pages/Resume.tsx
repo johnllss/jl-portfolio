@@ -1,4 +1,5 @@
 import { Async } from "../components/Async";
+import { Icon } from "../components/icons";
 import { PageHead, SectionHead, SkillChip } from "../components/ui";
 import type { Profile, Project } from "../types";
 
@@ -10,7 +11,7 @@ export function Resume() {
         {(p) => (
           <section className="container">
             <div className="btn-row">
-              <a className="btn btn-primary" href={p.resumeUrl} download>Download PDF</a>
+              <a className="btn btn-primary" href={p.resumeUrl} download><Icon name="download" size={18} />Download PDF</a>
               <a className="btn btn-ghost" href={p.linkedin} target="_blank" rel="noreferrer">LinkedIn profile</a>
               <a className="btn btn-ghost" href={p.github} target="_blank" rel="noreferrer">GitHub</a>
             </div>
