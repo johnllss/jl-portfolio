@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { Async } from "../components/Async";
+import { HeroStack } from "../components/HeroStack";
 import { ProjectCard } from "../components/ProjectCard";
 import { Icon } from "../components/icons";
 import { SectionHead } from "../components/ui";
@@ -11,13 +12,8 @@ export function Home() {
       <Async<Profile> path="/api/profile">
         {(p) => (
           <section className="hero">
-            <div className="shapes" aria-hidden>
-              <div className="shape shape-pill" />
-              <div className="shape shape-slab" />
-              <div className="shape shape-tab" />
-              <div className="shape shape-disc" />
-            </div>
             <div className="container">
+              <HeroStack />
               <div className="hero-copy">
                 <span className="label eyebrow">{p.role}</span>
                 <h1 className="display-lg">{p.name}</h1>
