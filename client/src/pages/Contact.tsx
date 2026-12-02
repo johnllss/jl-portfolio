@@ -7,6 +7,28 @@ import type { Profile } from "../types";
 
 type Status = { kind: "idle" } | { kind: "sending" } | { kind: "ok" } | { kind: "error"; message: string };
 
+function CopyEmail({ email }: { email: string }) {
+  const [msg, setMsg] = useState<string | null>(null);
+
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(email);
+      setMsg("Copied");
+    } catch {
+      setMsg("Copy failed");
+    }
+    window.setTimeout(() => setMsg(null), 1800);
+  }
+
+  return (
+    <button type="button" className="btn btn-ghost btn-sm" onClick={copy}>
+      <Icon name={msg === "Copied" ? "check" : "copy"} size={16} />
+      {msg ?? "Copy"}
+      <span className="sr-only" role="status">{msg}</span>
+    </button>
+  );
+}
+
 export function Contact() {
   const [status, setStatus] = useState<Status>({ kind: "idle" });
 
@@ -67,10 +89,11 @@ export function Contact() {
               <div className="card stack">
                 <h2 className="heading-md">Elsewhere</h2>
                 <ul className="stack body-sm">
-                  <li><span className="muted">Email</span><br /><a href={`mailto:${p.email}`}>{p.email}</a></li>
+                  <li><span className="muted">Email</span><br /><span className="btn-row" style={{ alignItems: "center" }}><a href={`mailto:${p.email}`}>{p.email}</a><CopyEmail email={p.email} /></span></li>
                   <li><span className="muted">LinkedIn</span><br /><a href={p.linkedin} target="_blank" rel="noreferrer">{p.linkedin}</a></li>
                   <li><span className="muted">GitHub</span><br /><a href={p.github} target="_blank" rel="noreferrer">{p.github}</a></li>
                   <li><span className="muted">Based in</span><br />{p.location}</li>
+                  <li><span className="muted">References</span><br />Available on request, including letters of recommendation.</li>
                 </ul>
               </div>
             )}
