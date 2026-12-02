@@ -25,8 +25,9 @@ export const profile: Profile = {
   skills: [
     {
       group: "Web Development",
-      items: ["JavaScript", "TypeScript", "React", "Node.js", "Express", "MongoDB", "Mongoose", "MySQL", "Flask", "Handlebars", "Jinja2", "REST APIs", "HTML", "CSS"],
+      items: ["JavaScript", "TypeScript", "React", "Node.js", "Express", "MongoDB", "MySQL", "REST APIs"],
     },
+    { group: "Also used", items: ["Flask", "Handlebars", "Jinja2"] },
     { group: "AI", items: ["Claude", "Claude Code", "Claude Cowork", "ChatGPT", "Gemini", "Prompt Design"] },
     { group: "Programming Languages", items: ["Java", "Python", "C", "Assembly Language (x86-64 NASM)"] },
     { group: "Software Testing", items: ["QA testing", "Bug reporting", "Session-based auth testing"] },
@@ -45,7 +46,7 @@ export const profile: Profile = {
     },
     {
       school: "O.B. Montessori Center, Inc., Angeles",
-      program: "Senior High School, General Academic Strand",
+      program: "Basic education through Senior High School (General Academic Strand)",
       years: "2009 – 2022",
       notes: ["Graduated as Valedictorian"],
     },
