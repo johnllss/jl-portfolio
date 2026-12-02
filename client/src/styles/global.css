@@ -51,7 +51,7 @@ img { max-width: 100%; display: block; }
 .icon-btn { background: var(--surface-100); color: var(--ink); border: 1px solid var(--border); width: 36px; height: 36px; border-radius: var(--radius-full); display: grid; place-items: center; cursor: pointer; font-size: 16px; }
 .icon-btn:hover { background: var(--surface-200); }
 @media (max-width: 960px) {
-  .nav-inner { height: auto; padding: var(--space-3) 0; flex-wrap: wrap; }
+  .nav-inner { height: auto; padding-block: var(--space-3); flex-wrap: wrap; }
   .nav-links { order: 3; width: 100%; overflow-x: auto; flex-wrap: nowrap; }
   .nav-links a { white-space: nowrap; }
 }
@@ -85,7 +85,7 @@ img { max-width: 100%; display: block; }
 .hero .eyebrow { color: var(--accent-2); margin-bottom: var(--space-4); display: block; }
 .hero h1 { margin-bottom: var(--space-5); }
 .hero p.lede { font-size: 18px; line-height: 28px; color: var(--ink-muted); margin-bottom: var(--space-6); max-width: 520px; }
-@media (max-width: 860px) { .facts { display: flex; gap: var(--space-3); flex-wrap: wrap; margin-top: var(--space-7); position: relative; z-index: 1; }
+.facts { display: flex; gap: var(--space-3); flex-wrap: wrap; margin-top: var(--space-7); position: relative; z-index: 1; }
 
 /* Timeline */
 .timeline { border-left: 2px solid var(--border); padding-left: var(--space-5); display: grid; gap: var(--space-6); margin-left: var(--space-2); }
