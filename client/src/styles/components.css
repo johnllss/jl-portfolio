@@ -107,3 +107,25 @@
 @keyframes slide-next { from { opacity: 0; transform: translateX(24px); } }
 @keyframes slide-prev { from { opacity: 0; transform: translateX(-24px); } }
 @keyframes shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+
+/* Hero backdrop: square-dot grid that fades out toward the bottom. */
+.hero::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: conic-gradient(at 2px 2px, transparent 75%, var(--border) 0) 0 0 / 24px 24px;
+  mask-image: linear-gradient(to bottom, #000 30%, transparent);
+}
+
+/* Card screenshots wipe in as they scroll into view. Browsers without view() show them as normal. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .card-thumb {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 30%;
+    }
+  }
+}
+@keyframes reveal {
+  from { clip-path: inset(0 100% 0 0 round var(--radius-md)); }
+  to { clip-path: inset(0 0 0 0 round var(--radius-md)); }
+}
