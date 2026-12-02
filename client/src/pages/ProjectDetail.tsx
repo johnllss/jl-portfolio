@@ -5,6 +5,24 @@ import { ScreenshotGallery } from "../components/ScreenshotGallery";
 import { isPlaceholder, SectionHead, Tags, Txt } from "../components/ui";
 import type { Project } from "../types";
 
+function NextSteps({ slug }: { slug: string }) {
+  return (
+    <Async<Project[]> path="/api/projects">
+      {(projects) => {
+        const index = projects.findIndex((pr) => pr.slug === slug);
+        if (index === -1) throw new Error(`NextSteps: "${slug}" is not in /api/projects`);
+        const next = projects[(index + 1) % projects.length];
+        return (
+          <nav className="btn-row section" style={{ paddingBottom: 0 }} aria-label="Next steps">
+            <Link to={`/projects/${next.slug}`} className="btn btn-primary">Next project: {next.title}<Icon name="arrow-right" size={18} /></Link>
+            <Link to="/contact" className="btn btn-ghost"><Icon name="mail" size={18} />Get in touch</Link>
+          </nav>
+        );
+      }}
+    </Async>
+  );
+}
+
 export function ProjectDetail() {
   const { slug } = useParams<{ slug: string }>();
   if (!slug) throw new Error("ProjectDetail rendered without a :slug route param");
@@ -53,6 +71,8 @@ export function ProjectDetail() {
             <SectionHead title="Reflection" />
             <p style={{ maxWidth: 680 }}><Txt>{p.reflection}</Txt></p>
           </section>
+
+          <NextSteps slug={p.slug} />
         </article>
       )}
     </Async>

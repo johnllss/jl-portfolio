@@ -23,7 +23,7 @@ function CopyEmail({ email }: { email: string }) {
   return (
     <button type="button" className="btn btn-ghost btn-sm" onClick={copy}>
       <Icon name={msg === "Copied" ? "check" : "copy"} size={16} />
-      {msg ?? "Copy"}
+      {msg ?? "Copy email"}
       <span className="sr-only" role="status">{msg}</span>
     </button>
   );

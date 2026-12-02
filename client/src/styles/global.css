@@ -67,7 +67,7 @@ img { max-width: 100%; display: block; }
 
 /* Cards, tags */
 .card { background: var(--surface-100); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: var(--space-5); }
-.card-link { display: block; color: inherit; transition: transform 0.15s ease, border-color 0.15s ease; }
+.card-link { gap: var(--space-3); align-content: start; color: inherit; transition: transform 0.15s ease, border-color 0.15s ease; }
 .card-link:hover { color: inherit; transform: translateY(-2px); border-color: var(--accent); }
 .tag { display: inline-block; background: var(--surface-200); color: var(--ink-muted); font-size: 12px; line-height: 16px; font-weight: 600; padding: 4px var(--space-3); border-radius: var(--radius-sm); }
 .tag-accent { color: var(--accent-2); }
@@ -86,6 +86,10 @@ img { max-width: 100%; display: block; }
 .hero h1 { margin-bottom: var(--space-5); }
 .hero p.lede { font-size: 18px; line-height: 28px; color: var(--ink-muted); margin-bottom: var(--space-6); max-width: 520px; }
 .facts { display: flex; gap: var(--space-3); flex-wrap: wrap; margin-top: var(--space-7); position: relative; z-index: 1; }
+
+@media (min-width: 521px) {
+  .hero .btn { font-size: 16px; }
+}
 
 /* Phones: all six nav links visible, secondary hero buttons share a row. */
 @media (max-width: 520px) {
@@ -112,7 +116,7 @@ img { max-width: 100%; display: block; }
 .field { display: grid; gap: var(--space-2); }
 .field label { font-size: 12px; font-weight: 600; letter-spacing: 0.02em; color: var(--ink-muted); }
 .field input, .field textarea { background: var(--surface-200); color: var(--ink); border: 1px solid var(--border); border-radius: var(--radius-md); padding: var(--space-3) var(--space-4); font: inherit; width: 100%; }
-.field input::placeholder, .field textarea::placeholder { color: var(--ink-faint); }
+.field input::placeholder, .field textarea::placeholder { color: color-mix(in srgb, var(--ink-muted) 85%, var(--ink)); }
 .field textarea { min-height: 140px; resize: vertical; }
 .hp { position: absolute; left: -9999px; height: 0; width: 0; overflow: hidden; }
 .notice { padding: var(--space-3) var(--space-4); border-radius: var(--radius-md); font-size: 14px; border: 1px solid; }
