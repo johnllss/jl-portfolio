@@ -27,7 +27,7 @@ export function About() {
           </section>
 
           <section className="container section">
-            <SectionHead eyebrow="Toolbox" title="Skills" />
+            <SectionHead title="Skills" />
             <div className="grid-3">
               {p.skills.map((g) => (
                 <div key={g.group} className="card stack">
@@ -41,7 +41,7 @@ export function About() {
           </section>
 
           <section className="container section">
-            <SectionHead eyebrow="Journey" title="Education & training" />
+            <SectionHead title="Education & training" />
             <div className="timeline">
               {p.education.map((e) => (
                 <div key={e.school} className="timeline-item">
@@ -64,7 +64,7 @@ export function About() {
           </section>
 
           <section className="container section">
-            <SectionHead eyebrow="Off the clock" title="Hobbies & interests" />
+            <SectionHead title="Hobbies & interests" />
             <div className="grid-3">
               {p.hobbies.map((h) => (
                 <div key={h.title} className="card stack">

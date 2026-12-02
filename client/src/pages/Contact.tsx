@@ -60,15 +60,15 @@ export function Contact() {
         <div className="grid-2" style={{ alignItems: "start" }}>
           <form className="card stack" onSubmit={onSubmit} noValidate>
             <div className="field">
-              <label htmlFor="name">NAME</label>
+              <label htmlFor="name">Name</label>
               <input id="name" name="name" placeholder="Your name" required minLength={2} maxLength={100} />
             </div>
             <div className="field">
-              <label htmlFor="email">EMAIL</label>
+              <label htmlFor="email">Email</label>
               <input id="email" name="email" type="email" placeholder="you@company.com" required />
             </div>
             <div className="field">
-              <label htmlFor="message">MESSAGE</label>
+              <label htmlFor="message">Message</label>
               <textarea id="message" name="message" placeholder="Tell me about the role or project…" required minLength={10} maxLength={2000} />
             </div>
             {/* Honeypot: hidden from people, filled in by bots */}

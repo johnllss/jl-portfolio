@@ -26,7 +26,7 @@ export function Home() {
               </div>
               <div className="facts">
                 {p.facts.map((f) => (
-                  <div key={f.label} className="pill">
+                  <div key={f.label} className="fact">
                     <span className="caption muted">{f.label}</span>
                     <strong>{f.value}</strong>
                   </div>
@@ -41,7 +41,6 @@ export function Home() {
         {(projects) => (
           <section className="container section">
             <SectionHead
-              eyebrow="Selected work"
               title="Projects"
               action={<Link to="/projects" className="body-sm">All projects →</Link>}
             />
